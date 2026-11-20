@@ -5,13 +5,16 @@ public class PlayerHealth : MonoBehaviour
 {
     public int maxhealth = 10;
     private int health;
-    public event Action death;
+    public event Action Death;
+    public event Action<int> OnAddHealth;
+    public event Action<int> OnHealthInit;
 
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
         health = maxhealth;
+        OnHealthInit?.Invoke(health);
     }
 
     // Update is called once per frame
@@ -23,6 +26,7 @@ public class PlayerHealth : MonoBehaviour
     public void AddHealth(int healthToAdd)
     { 
         health += healthToAdd;
+        OnAddHealth?.Invoke(health);
         if (health > maxhealth)
         { 
             health = maxhealth;
@@ -31,12 +35,11 @@ public class PlayerHealth : MonoBehaviour
         {
             Die();
         }
-        Debug.Log(health);
     }
 
     private void Die()
     {
-        death?.Invoke();
+        Death?.Invoke();
 
     }
 

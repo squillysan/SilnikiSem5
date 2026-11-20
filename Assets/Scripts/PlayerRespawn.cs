@@ -7,7 +7,7 @@ public class PlayerRespawn : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GetComponent<PlayerHealth>().death += PlayerRespawn_death; ;
+        GetComponent<PlayerHealth>().Death += PlayerRespawn_death; ;
     }
 
     private void PlayerRespawn_death()
