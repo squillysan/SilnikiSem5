@@ -26,7 +26,6 @@ public class PlayerHealth : MonoBehaviour
     public void AddHealth(int healthToAdd)
     { 
         health += healthToAdd;
-        OnAddHealth?.Invoke(health);
         if (health > maxhealth)
         { 
             health = maxhealth;
@@ -35,12 +34,12 @@ public class PlayerHealth : MonoBehaviour
         {
             Die();
         }
+        OnAddHealth?.Invoke(health);
     }
 
     private void Die()
     {
         Death?.Invoke();
-
     }
 
 }

@@ -19,12 +19,17 @@ public class UI_HealthBar : MonoBehaviour
 
     private void PlayerMoney_OnAddMoney(int money)
     {
+        ModifyMoneyText(money);
+    }
+
+    private void ModifyMoneyText(int money)
+    {
         moneyText.text = "Money: " + money.ToString();
     }
 
     private void PlayerMoney_OnMoneyInit(int money)
     {
-        moneyText.text = "Money: " + money.ToString();
+        ModifyMoneyText(money);
     }
 
     void Start()
@@ -34,12 +39,17 @@ public class UI_HealthBar : MonoBehaviour
 
     private void PlayerHealth_OnHealthInit(int health)
     {
+        ModifyHealthText(health);
+    }
+
+    private void ModifyHealthText(int health)
+    {
         healthText.text = "Health: " + health.ToString();
     }
 
     private void PlayerHealth_OnAddHealth(int health)
     {
-        healthText.text = "Health: " + health.ToString();
+        ModifyHealthText(health);
     }
 
     // Update is called once per frame
