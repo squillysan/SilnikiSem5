@@ -3,14 +3,16 @@ using UnityEngine;
 
 public class UI_HealthBar : MonoBehaviour
 {
-    public PlayerHealth playerHealth;
-    public PlayerMoney playerMoney;
+   
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI moneyText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
     {
+        GameSession gameSession = GameSession.Instance;
+        PlayerHealth playerHealth = gameSession.player.GetComponent<PlayerHealth>();
+        PlayerMoney playerMoney = gameSession.player.GetComponent<PlayerMoney>();
         playerHealth.OnAddHealth += PlayerHealth_OnAddHealth;
         playerHealth.OnHealthInit += PlayerHealth_OnHealthInit;
         playerMoney.OnMoneyInit += PlayerMoney_OnMoneyInit;
