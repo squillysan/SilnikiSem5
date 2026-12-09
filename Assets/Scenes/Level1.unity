@@ -521,16 +521,16 @@ PolygonCollider2D:
   m_AutoTiling: 0
   m_Points:
     m_Paths:
-    - - {x: 19.299988, y: 17.125957}
-      - {x: 18.904327, y: 35.18683}
-      - {x: 8.78719, y: 35.03639}
-      - {x: 4.815917, y: 35.260895}
-      - {x: -17.305395, y: 34.919746}
-      - {x: -25.632612, y: 21.068254}
-      - {x: -25.486734, y: 9.847434}
-      - {x: -10.193662, y: -2.8590517}
-      - {x: 3.5164065, y: -2.8590515}
-      - {x: 18.874214, y: 3.5890727}
+    - - {x: 20.435488, y: 11.837542}
+      - {x: 15.698428, y: 16.299295}
+      - {x: 3.3828058, y: 16.006317}
+      - {x: -5.1279697, y: 12.391937}
+      - {x: -10.411295, y: 9.726399}
+      - {x: -12.378756, y: 7.591275}
+      - {x: -13.14377, y: 4.5641193}
+      - {x: -13.333698, y: -5.9755936}
+      - {x: 3.6976008, y: -6.011832}
+      - {x: 20.070099, y: 2.429429}
   m_UseDelaunayMesh: 1
 --- !u!4 &390128440
 Transform:
@@ -679,7 +679,7 @@ Transform:
   m_GameObject: {fileID: 519420028}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.000007020974, y: 2.13095, z: -10}
+  m_LocalPosition: {x: 4.8048086, y: 0.80279, z: -10}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1304,6 +1304,7 @@ GameObject:
   - component: {fileID: 1754821069}
   - component: {fileID: 1754821068}
   - component: {fileID: 1754821071}
+  - component: {fileID: 1754821072}
   m_Layer: 0
   m_Name: CinemachineCamera
   m_TagString: Untagged
@@ -1420,6 +1421,18 @@ MonoBehaviour:
     MaxWindowSize: 0
     Padding: 0
   m_LegacyMaxWindowSize: -2
+--- !u!114 &1754821072
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1754821067}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1bc359f289c66814b833362ea572498b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CameraFollowPlayer
 --- !u!1 &1847788631
 GameObject:
   m_ObjectHideFlags: 0

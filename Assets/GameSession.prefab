@@ -491,7 +491,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 802b939a152e590459afc81e0de24ba2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
-  LevelSequence: {fileID: 11400000, guid: a76369f5b87fede4e9c99ffb14b0622f, type: 2}
+  LevelSequence: {fileID: 11400000, guid: 0443ae947ea73a843b7e35c4ae05ac39, type: 2}
 --- !u!1 &6482256379879763991
 GameObject:
   m_ObjectHideFlags: 0
