@@ -6,6 +6,7 @@ public class UI_HealthBar : MonoBehaviour
    
     public TextMeshProUGUI healthText;
     public TextMeshProUGUI moneyText;
+    public TextMeshProUGUI bombText;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     private void Awake()
@@ -13,10 +14,13 @@ public class UI_HealthBar : MonoBehaviour
         GameSession gameSession = GameSession.Instance;
         PlayerHealth playerHealth = gameSession.player.GetComponent<PlayerHealth>();
         PlayerMoney playerMoney = gameSession.player.GetComponent<PlayerMoney>();
+        PlayerBombs playerBombs = gameSession.player.GetComponent<PlayerBombs>();
         playerHealth.OnAddHealth += PlayerHealth_OnAddHealth;
         playerHealth.OnHealthInit += PlayerHealth_OnHealthInit;
         playerMoney.OnMoneyInit += PlayerMoney_OnMoneyInit;
         playerMoney.OnAddMoney += PlayerMoney_OnAddMoney;
+        playerBombs.OnAddBombs += PlayerBombs_OnAddBombs;
+        playerBombs.OnBombsInit += PlayerBombs_OnBombsInit;
     }
 
     private void PlayerMoney_OnAddMoney(int money)
@@ -34,11 +38,6 @@ public class UI_HealthBar : MonoBehaviour
         ModifyMoneyText(money);
     }
 
-    void Start()
-    {
-        
-    }
-
     private void PlayerHealth_OnHealthInit(int health)
     {
         ModifyHealthText(health);
@@ -54,9 +53,18 @@ public class UI_HealthBar : MonoBehaviour
         ModifyHealthText(health);
     }
 
-    // Update is called once per frame
-    void Update()
+    private void PlayerBombs_OnAddBombs(int bombs)
     {
-        
+        ModifyBombText(bombs);
+    }
+
+    private void ModifyBombText(int bombs)
+    {
+        bombText.text = "Bombs: " + bombs.ToString();
+    }
+
+    private void PlayerBombs_OnBombsInit(int bombs)
+    {
+        ModifyBombText(bombs);
     }
 }
